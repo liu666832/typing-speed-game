@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>打字速度测试 | Typing Speed Test</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>⌨️ 打字速度测试</h1>
+            <p class="subtitle">测试你的打字速度和准确率 | Test Your Typing Speed & Accuracy</p>
+        </header>
+
+        <!-- Game Controls -->
+        <div class="controls">
+            <div class="difficulty-selector">
+                <label for="difficulty">难度选择：</label>
+                <select id="difficulty">
+                    <option value="easy">简单 (Easy)</option>
+                    <option value="medium" selected>中等 (Medium)</option>
+                    <option value="hard">困难 (Hard)</option>
+                </select>
+            </div>
+
+            <div class="time-selector">
+                <label for="timeLimit">时间限制：</label>
+                <select id="timeLimit">
+                    <option value="30">30秒</option>
+                    <option value="60" selected>60秒</option>
+                    <option value="90">90秒</option>
+                    <option value="120">120秒</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Stats Display -->
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-value" id="timer">60</div>
+                <div class="stat-label">剩余时间 (秒)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="wpm">0</div>
+                <div class="stat-label">WPM (每分钟字数)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="accuracy">100%</div>
+                <div class="stat-label">准确率</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="errors">0</div>
+                <div class="stat-label">错误次数</div>
+            </div>
+        </div>
+
+        <!-- Text Display Area -->
+        <div class="text-display" id="textDisplay">
+            <p id="targetText"></p>
+        </div>
+
+        <!-- Input Area -->
+        <div class="input-area">
+            <textarea
+                id="typingInput"
+                placeholder="点击开始按钮，然后在这里输入上面的文字..."
+                disabled
+            ></textarea>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="actions">
+            <button id="startBtn" class="btn btn-primary">开始游戏</button>
+            <button id="resetBtn" class="btn btn-secondary">重置</button>
+        </div>
+
+        <!-- Results Modal -->
+        <div id="resultsModal" class="modal">
+            <div class="modal-content">
+                <h2>🎉 测试完成！</h2>
+                <div class="results-grid">
+                    <div class="result-item">
+                        <span class="result-label">打字速度：</span>
+                        <span class="result-value" id="finalWpm">0 WPM</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">准确率：</span>
+                        <span class="result-value" id="finalAccuracy">100%</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">输入字符数：</span>
+                        <span class="result-value" id="finalChars">0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">错误次数：</span>
+                        <span class="result-value" id="finalErrors">0</span>
+                    </div>
+                </div>
+                <div class="performance-rating">
+                    <p id="ratingText"></p>
+                </div>
+                <button id="closeModal" class="btn btn-primary">再来一次</button>
+            </div>
+        </div>
+
+        <!-- Instructions -->
+        <div class="instructions">
+            <h3>📝 使用说明</h3>
+            <ul>
+                <li>选择难度和时间限制</li>
+                <li>点击"开始游戏"按钮</li>
+                <li>在输入框中输入显示的文字</li>
+                <li>尽可能快速且准确地输入</li>
+                <li>时间结束后会显示你的成绩</li>
+            </ul>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>© 2026 Typing Speed Test | 适合练习英文打字速度</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
